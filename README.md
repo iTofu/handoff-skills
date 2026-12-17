@@ -14,10 +14,10 @@ These skills give you an explicit, structured handoff document that you write **
 
 ## What's in here
 
-| Skill | Slash command | Role |
+| Skill | Command | Role |
 | --- | --- | --- |
-| [`handoff-save`](./handoff-save/SKILL.md) | `/handoff-save` (Codex: `$` + listed name) | Persist current session state to a structured markdown file |
-| [`handoff-resume`](./handoff-resume/SKILL.md) | `/handoff-resume` (Codex: `$` + listed name) | Load a saved handoff and run a one-time entry checkpoint before doing anything |
+| [`handoff-save`](./handoff-save/SKILL.md) | `/handoff-save` (Codex: `$` + name shown when you type `$`) | Persist current session state to a structured markdown file |
+| [`handoff-resume`](./handoff-resume/SKILL.md) | `/handoff-resume` (Codex: `$` + name shown when you type `$`) | Load a saved handoff and run a one-time entry checkpoint before doing anything |
 
 The two skills are **equally weighted** — saving without resuming is pointless, resuming without saving is impossible. They share the `handoff-` prefix so slash-command filtering shows both at once.
 
@@ -67,7 +67,7 @@ Standard workflow:
 3. /handoff-resume                 # in the new (post-compact) conversation
 ```
 
-In Codex, invoke a skill with `$` plus the name shown in the session's skill list instead of `/`: `$handoff-save` / `$handoff-resume` or `$handoff-save:handoff-save` / `$handoff-resume:handoff-resume`, depending on how the skills were installed.
+In Codex, use `$` instead of `/`: type `$` and use the name shown in the list that pops up — `$handoff-save` / `$handoff-resume` or `$handoff-save:handoff-save` / `$handoff-resume:handoff-resume`, depending on how the skills were installed.
 
 You can also resume in a fresh session — there is no requirement that resume happens immediately after compaction.
 

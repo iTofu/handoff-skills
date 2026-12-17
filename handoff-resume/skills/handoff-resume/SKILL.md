@@ -20,7 +20,7 @@ description: Use when user wants to resume work from a previously saved handoff 
 3. 列出 `.handoff/<branch-slug>--*.md`（按当前 branch 过滤）
 4. 按文件名中的时间戳倒序排列
 5. 根据匹配数量分支：
-   - **0 个** → 告知用户找不到，停止。提示用户可改用 `/handoff-resume <关键词>` 或 `/handoff-resume <绝对路径>` 扩大范围（Codex 会话改用 `$` 加本会话 skill 列表里 handoff-resume 那一项的名字，例如 `$handoff-resume:handoff-resume <关键词>`）
+   - **0 个** → 告知用户找不到，停止。提示用户可改用 `/handoff-resume <关键词>` 或 `/handoff-resume <绝对路径>` 扩大范围（Codex 会话改用 `$` 加本会话 skill 列表里 handoff-resume 那一项的名字，例如 `$handoff-resume <关键词>` 或 `$handoff-resume:handoff-resume <关键词>`）
    - **1 个** → 向用户显示文件名，询问 `是这个吗？`，等待回复。**不要自动加载。**
    - **多个** → 展示前 5 条 `主题 — 时间戳 — 大小`，请用户选择
 
