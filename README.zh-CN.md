@@ -16,8 +16,8 @@ agent 的对话长到撑爆上下文窗口时，就要 compact——用它自己
 
 | Skill | 斜杠命令 | 作用 |
 | --- | --- | --- |
-| [`handoff-save`](./handoff-save/SKILL.md) | `/handoff-save` | 把当前会话状态写成结构化 markdown 文件 |
-| [`handoff-resume`](./handoff-resume/SKILL.md) | `/handoff-resume` | 加载已保存的 handoff，并在动手前走一次入口检查 |
+| [`handoff-save`](./handoff-save/SKILL.md) | `/handoff-save`（Codex：`$` + 列表里的名字） | 把当前会话状态写成结构化 markdown 文件 |
+| [`handoff-resume`](./handoff-resume/SKILL.md) | `/handoff-resume`（Codex：`$` + 列表里的名字） | 加载已保存的 handoff，并在动手前走一次入口检查 |
 
 两个 skill **同等重要**——只 save 不 resume 没有意义，只 resume 不 save 不可能。它们共享 `handoff-` 前缀，方便斜杠命令一次性过滤出两个。
 
@@ -66,6 +66,8 @@ ln -s "$PWD/handoff-skills/handoff-resume" ~/.claude/skills/handoff-resume
 2. /compact（或者你的 agent 对应的会话压缩命令）
 3. /handoff-resume                  # 在 compact 之后的新会话里
 ```
+
+Codex 里不用 `/`，改用 `$` 加会话 skill 列表里显示的名字：视安装方式为 `$handoff-save` / `$handoff-resume` 或 `$handoff-save:handoff-save` / `$handoff-resume:handoff-resume`。
 
 也可以在更晚的某个会话里 resume，不一定要紧跟在压缩之后。
 

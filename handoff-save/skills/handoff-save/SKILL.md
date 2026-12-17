@@ -136,11 +136,11 @@ git check-ignore -q .handoff/ 2>/dev/null && echo IGNORED || echo NOT_IGNORED
 
    **格式要求**：命令必须**单独占一行**，跟前缀 "恢复时运行：" 分开。前缀末尾加冒号 + 换行，命令独立成行——这样窄终端不会折行错位，用户也能整行选中复制。
 
-   - `CODEX`（Codex 会话，skill 用 `$` 调用，不能用斜杠调用 skill）→ 输出：
+   - `CODEX`（Codex 会话，skill 用 `$` 调用，不能用斜杠调用 skill）→ 输出（`<名字>` 换成本会话 skill 列表里 handoff-resume 那一项的名字，例如 `handoff-resume:handoff-resume`）：
 
      ```
      恢复时运行：
-     $handoff-resume:handoff-resume <文件名>
+     $<名字> <文件名>
      ```
 
    - `PLUGIN`（plugin marketplace 装的）→ 输出：
