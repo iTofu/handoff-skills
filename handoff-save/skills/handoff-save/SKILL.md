@@ -128,13 +128,20 @@ git check-ignore -q .handoff/ 2>/dev/null && echo IGNORED || echo NOT_IGNORED
 
 3. **恢复指令建议**——给出可直接复制粘贴的 resume 命令，文件名用刚写的那个：
 
-   先判断 skill 安装形态（用 `test -d` 一条链路查，避免多次 stat 和 stdout 污染）：
+   先判断运行环境与 skill 安装形态（用一条 `if` 判定链查，避免多次 stat 和 stdout 污染）：
 
    ```bash
-   if test -d ~/.claude/plugins/cache/handoff-skills/handoff-resume; then echo PLUGIN; elif test -d ~/.claude/skills/handoff-resume; then echo SKILL_DIRECT; else echo UNKNOWN; fi
+   if test -n "${CODEX_THREAD_ID:-}"; then echo CODEX; elif test -d ~/.claude/plugins/cache/handoff-skills/handoff-resume; then echo PLUGIN; elif test -d ~/.claude/skills/handoff-resume; then echo SKILL_DIRECT; else echo UNKNOWN; fi
    ```
 
    **格式要求**：命令必须**单独占一行**，跟前缀 "恢复时运行：" 分开。前缀末尾加冒号 + 换行，命令独立成行——这样窄终端不会折行错位，用户也能整行选中复制。
+
+   - `CODEX`（Codex 会话，skill 用 `$` 调用，不能用斜杠调用 skill）→ 输出：
+
+     ```
+     恢复时运行：
+     $handoff-resume:handoff-resume <文件名>
+     ```
 
    - `PLUGIN`（plugin marketplace 装的）→ 输出：
 
