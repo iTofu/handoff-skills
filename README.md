@@ -16,8 +16,8 @@ These skills give you an explicit, structured handoff document that you write **
 
 | Skill | Command | Role |
 | --- | --- | --- |
-| [`handoff-save`](./handoff-save/SKILL.md) | `/handoff-save` (Codex: `$` + name shown when you type `$`) | Persist current session state to a structured markdown file |
-| [`handoff-resume`](./handoff-resume/SKILL.md) | `/handoff-resume` (Codex: `$` + name shown when you type `$`) | Load a saved handoff and run a one-time entry checkpoint before doing anything |
+| [`handoff-save`](./handoff-save/skills/handoff-save/SKILL.md) | `/handoff-save` (Codex: `$` + name shown when you type `$`) | Persist current session state to a structured markdown file |
+| [`handoff-resume`](./handoff-resume/skills/handoff-resume/SKILL.md) | `/handoff-resume` (Codex: `$` + name shown when you type `$`) | Load a saved handoff and run a one-time entry checkpoint before doing anything |
 
 The two skills are **equally weighted** — saving without resuming is pointless, resuming without saving is impossible. They share the `handoff-` prefix so slash-command filtering shows both at once.
 

@@ -16,8 +16,8 @@ agent 的对话长到撑爆上下文窗口时，就要 compact——用它自己
 
 | Skill | 调用方式 | 作用 |
 | --- | --- | --- |
-| [`handoff-save`](./handoff-save/SKILL.md) | `/handoff-save`（Codex：`$` + 输入 `$` 时列表里显示的名字） | 把当前会话状态写成结构化 markdown 文件 |
-| [`handoff-resume`](./handoff-resume/SKILL.md) | `/handoff-resume`（Codex：`$` + 输入 `$` 时列表里显示的名字） | 加载已保存的 handoff，并在动手前走一次入口检查 |
+| [`handoff-save`](./handoff-save/skills/handoff-save/SKILL.md) | `/handoff-save`（Codex：`$` + 输入 `$` 时列表里显示的名字） | 把当前会话状态写成结构化 markdown 文件 |
+| [`handoff-resume`](./handoff-resume/skills/handoff-resume/SKILL.md) | `/handoff-resume`（Codex：`$` + 输入 `$` 时列表里显示的名字） | 加载已保存的 handoff，并在动手前走一次入口检查 |
 
 两个 skill **同等重要**——只 save 不 resume 没有意义，只 resume 不 save 不可能。它们共享 `handoff-` 前缀，方便斜杠命令一次性过滤出两个。
 
